@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Happy New Year 2027 — Kuheli ❤️</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #090712;
+    color: #fff;
+    font-family: 'Segoe UI', 'Noto Sans Bengali', Tahoma, sans-serif;
+  }
+
+  .full-stage {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  .sound-toggle {
+    position: fixed;
+    top: 14px;
+    right: 14px;
+    z-index: 40;
+    background: rgba(15, 18, 34, 0.78);
+    color: #ffd166;
+    border: 1px solid rgba(255, 209, 102, 0.45);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 0.8em;
+    font-weight: 700;
+    cursor: pointer;
+    backdrop-filter: blur(4px);
+  }
+
+  .scene {
+    display: none;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .scene.active {
+    display: flex;
+    animation: sceneFade 0.45s ease;
+  }
+
+  @keyframes sceneFade {
+    from { opacity: 0.15; transform: scale(0.99); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  /* 1. Lock Screen */
+  #sceneLock {
+    background: radial-gradient(circle at 50% 22%, #2b1b47, #0c1021 75%);
+    padding: 20px;
+  }
+
+  .lock-card {
+    width: 100%;
+    max-width: 360px;
+    background: rgba(18, 22, 42, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 20px;
+    padding: 26px 20px;
+    text-align: center;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65);
+  }
+
+  .lock-icon { font-size: 2.2em; margin-bottom: 8px; }
+  .lock-title { font-size: 1.25em; font-weight: 700; margin-bottom: 4px; }
+  .lock-sub { font-size: 0.86em; color: #cbd5e1; margin-bottom: 14px; }
+
+  .pass-input {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 10px;
+    border: 1.5px solid #3b82f6;
+    background: #0b0f1d;
+    color: #fff;
+    font-size: 1em;
+    text-align: center;
+    outline: none;
+    margin-bottom: 8px;
+  }
+
+  .emoji-btn {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #fde68a;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.82em;
+    cursor: pointer;
+    margin-bottom: 12px;
+  }
+
+  .btn-red-solid {
+    width: 100%;
+    padding: 11px 18px;
+    border: none;
+    border-radius: 10px;
+    background: #ef233c;
+    color: #fff;
+    font-size: 1em;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(239, 35, 60, 0.45);
+  }
+
+  .err-text { color: #ff758f; font-size: 0.84em; margin-top: 8px; min-height: 18px; }
+
+  /* 2. Countdown Clock Screen */
+  #sceneClock {
+    background: linear-gradient(180deg, #fce7d6 0%, #f5cfa8 55%, #e8b482 100%);
+    color: #6b1d2f;
+    justify-content: center;
+    gap: 16px;
+    padding: 20px 16px;
+  }
+
+  .clock-face {
+    position: relative;
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+    background: #fffdf9;
+    border: 6px solid #c9975b;
+    box-shadow: 0 12px 28px rgba(110, 45, 20, 0.22), inset 0 0 14px rgba(180, 120, 50, 0.18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .c-hand { position: absolute; bottom: 50%; left: 50%; transform-origin: 50% 100%; border-radius: 999px; }
+  .c-hour { width: 5.5px; height: 48px; margin-left: -2.75px; background: #3d1822; }
+  .c-min { width: 4px; height: 67px; margin-left: -2px; background: #8b2635; }
+  .c-sec { width: 2px; height: 78px; margin-left: -1px; background: #e63946; }
+  .c-dot { width: 12px; height: 12px; border-radius: 50%; background: #c9975b; border: 2px solid #3d1822; z-index: 5; }
+
+  .cd-caption-main { font-size: 1.4em; font-weight: 800; color: #6b1426; text-align: center; }
+  .cd-caption-sub { font-size: 0.92em; color: #8c2d3b; font-weight: 600; margin-top: 2px; text-align: center; }
+
+  .cd-boxes {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    width: 100%;
+    max-width: 360px;
+    text-align: center;
+  }
+
+  .cd-unit {
+    position: relative;
+    background: #fff9f0;
+    border: 1.5px solid #e2b887;
+    border-radius: 10px;
+    padding: 9px 4px 7px;
+    box-shadow: 0 5px 12px rgba(90, 30, 15, 0.15);
+  }
+
+  .cd-unit::before {
+    content: "🎀";
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.85em;
+  }
+
+  .cd-val { display: block; font-size: 1.25em; font-weight: 800; color: #7a1528; }
+  .cd-lbl { font-size: 0.74em; font-weight: 700; color: #8c3b46; }
+
+  .pill-cta {
+    padding: 11px 28px;
+    border: none;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #e11d48, #be123c);
+    color: #fff;
+    font-size: 1em;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 22px rgba(190, 18, 60, 0.45);
+    z-index: 15;
+  }
+
+  .mid-btn-gap {
+    margin-top: 8px;
+    margin-bottom: 16px;
+  }
+
+  .bg-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .open-layer {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 18px 16px;
+    text-align: center;
+  }
+
+  .arch-photo {
+    width: 160px;
+    height: 200px;
+    border-radius: 82px 82px 14px 14px;
+    border: 2.5px solid rgba(255, 215, 130, 0.88);
+    box-shadow: 0 0 28px rgba(255, 190, 80, 0.45);
+    overflow: hidden;
+    background: rgba(20, 12, 28, 0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .arch-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+  .gold-hny {
+    font-size: 1.55em;
+    font-weight: 900;
+    color: #ffd166;
+    text-shadow: 0 2px 14px rgba(255, 160, 40, 0.75);
+    letter-spacing: 0.8px;
+  }
+
+  .gold-2027 {
+    font-size: 2.25em;
+    font-weight: 900;
+    background: linear-gradient(180deg, #fff5b8, #ffaa1d, #ff5d47);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1.05;
+  }
+
+  .target-name { font-size: 1.32em; font-weight: 700; color: #fff1e6; margin-top: 2px; }
+
+  /* 4. Open Space Gift Letter */
+  #sceneLetter {
+    background: radial-gradient(circle at 50% 25%, #fff5eb, #f2d8c2 80%);
+    color: #3a1420;
+    padding: 16px;
+    gap: 14px;
+  }
+
+  .letter-open-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 375px;
+    height: 475px;
+    max-height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translateY(28px) scale(0.96);
+    opacity: 0;
+    transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s ease;
+  }
+
+  .scene.active .letter-open-wrap {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+
+  .envelope-shell {
+    position: relative;
+    width: 100%;
+    height: 340px;
+    margin-top: 85px;
+    background: #fff9f2;
+    border-radius: 16px;
+    border: 1.5px solid #e5c3ab;
+    box-shadow: 0 18px 36px rgba(85, 32, 20, 0.22);
+    z-index: 2;
+  }
+
+  .env-top-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 160px;
+    background: #f6dec8;
+    clip-path: polygon(0 0, 100% 0, 50% 84%);
+    transform-origin: top center;
+    transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 4;
+    border-top: 1px solid #dfb79b;
+  }
+
+  .envelope-shell.open-flap .env-top-flap {
+    transform: rotateX(176deg);
+    z-index: 1;
+  }
+
+  .letter-card-sheet {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 14px;
+    height: 310px;
+    background: #fffefb;
+    border: 1px solid #ead0bc;
+    border-radius: 12px;
+    padding: 18px 16px;
+    box-shadow: 0 10px 26px rgba(65, 22, 15, 0.16);
+    transform: translateY(14px) scaleY(0.92);
+    transform-origin: bottom center;
+    opacity: 0.9;
+    transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1), height 1.05s cubic-bezier(0.22, 1, 0.36, 1), bottom 1.05s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .letter-card-sheet.unfolded {
+    bottom: 26px;
+    height: 420px;
+    transform: translateY(0) scaleY(1);
+    opacity: 1;
+    z-index: 6;
+  }
+
+  .letter-lines {
+    font-size: 0.93em;
+    line-height: 1.64;
+    color: #3a1420;
+    text-align: left;
+  }
+
+  .l-line {
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    margin-bottom: 8px;
+  }
+
+  .l-line.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .l-sign {
+    text-align: right;
+    font-weight: 700;
+    color: #9e1936;
+    margin-top: 4px;
+  }
+
+  .ribbon-gate {
+    position: absolute;
+    inset: 0;
+    background: #fff7ee;
+    border-radius: 16px;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    overflow: hidden;
+    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.7s ease;
+  }
+
+  .rib-v {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 36px;
+    background: linear-gradient(90deg, #b91c1c, #ef4444, #b91c1c);
+    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+  }
+
+  .rib-h-top, .rib-h-bot {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 18px;
+    background: linear-gradient(180deg, #ef4444, #b91c1c);
+    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+  }
+
+  .rib-h-top { top: calc(50% - 18px); }
+  .rib-h-bot { top: 50%; }
+
+  .rib-medallion {
+    position: relative;
+    z-index: 2;
+    width: 66px;
+    height: 66px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #ff4d6d, #9f1239);
+    color: #fff;
+    font-size: 1.65em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid #ffe4e6;
+    box-shadow: 0 8px 20px rgba(159, 18, 57, 0.45);
+    transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+  }
+
+  .rib-caption {
+    position: relative;
+    z-index: 2;
+    margin-top: 74px;
+    background: rgba(255, 255, 255, 0.94);
+    color: #881337;
+    font-weight: 700;
+    font-size: 0.88em;
+    padding: 6px 14px;
+    border-radius: 999px;
+    transition: transform 0.55s ease, opacity 0.5s ease;
+  }
+
+  .ribbon-gate.opened {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .ribbon-gate.opened .rib-medallion { transform: scale(1.4) rotate(22deg); opacity: 0; }
+  .ribbon-gate.opened .rib-caption { transform: translateY(14px); opacity: 0; }
+  .ribbon-gate.opened .rib-v { transform: translateY(-100%); opacity: 0; }
+  .ribbon-gate.opened .rib-h-top { transform: translateX(-100%); opacity: 0; }
+  .ribbon-gate.opened .rib-h-bot { transform: translateX(100%); opacity: 0; }
+
+  /* 5. Proposal & Targeted Balloon Pop */
+  .prop-banner {
+    background: rgba(12, 10, 24, 0.52);
+    border: 1px solid rgba(255, 209, 102, 0.55);
+    border-radius: 16px;
+    padding: 10px 18px;
+    backdrop-filter: blur(3px);
+  }
+
+  .prop-sub { font-size: 0.92em; color: #ffe5ec; margin-top: 3px; }
+
+  .target-zone-marker {
+    font-size: 0.8em;
+    color: #ffd166;
+    background: rgba(15, 10, 25, 0.5);
+    padding: 4px 12px;
+    border-radius: 999px;
+    border: 1px dashed rgba(255, 209, 102, 0.55);
+  }
+
+  .rising-balloon-btn {
+    font-size: 4.5em;
+    cursor: pointer;
+    filter: drop-shadow(0 0 24px rgba(255, 120, 40, 0.85));
+    transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease 0.8s;
+  }
+
+  .rising-balloon-btn.pop-at-spot {
+    transform: translateY(-95px) scale(1.22);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .prop-story-box {
+    min-height: 62px;
+    background: rgba(18, 12, 28, 0.7);
+    border: 1px solid rgba(255, 209, 102, 0.42);
+    border-radius: 14px;
+    padding: 10px 15px;
+    font-size: 0.93em;
+    color: #fff3d6;
+    max-width: 360px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* 6. Hanging Promises */
+  #scenePromises {
+    background: radial-gradient(circle at 50% 18%, #1d2747, #090c18 82%);
+    padding: 18px 16px;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .promises-heading { font-size: 1.42em; font-weight: 800; color: #ffd166; }
+
+  .hanging-board {
+    position: relative;
+    width: 100%;
+    max-width: 380px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .rope-row {
+    position: relative;
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    padding-top: 10px;
+  }
+
+  .rope-row::before {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: 6%;
+    right: 6%;
+    height: 3px;
+    background: #e11d48;
+    border-radius: 999px;
+  }
+
+  .note-tag {
+    position: relative;
+    width: 145px;
+    background: #fff5d6;
+    color: #2c161e;
+    border-radius: 6px;
+    padding: 13px 10px 9px;
+    font-size: 0.83em;
+    font-weight: 700;
+    line-height: 1.38;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.45);
+    transform-origin: top center;
+    animation: swingNote 3.2s ease-in-out infinite;
+  }
+
+  .note-tag:nth-child(even) { animation-delay: -1.5s; }
+
+  .note-tag::before {
+    content: "📌";
+    position: absolute;
+    top: -11px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1em;
+  }
+
+  @keyframes swingNote {
+    0%, 100% { transform: rotate(-2deg); }
+    50% { transform: rotate(2deg); }
+  }
+
+  /* 7. Gift Box -> Balloons -> 4 Moments */
+  .gift-trigger {
+    cursor: pointer;
+    margin: 18px auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .gift-emoji-box {
+    font-size: 4.7em;
+    filter: drop-shadow(0 0 24px rgba(255, 50, 80, 0.75));
+    animation: giftBounce 1.5s ease-in-out infinite;
+  }
+
+  @keyframes giftBounce {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-8px) scale(1.04); }
+  }
+
+  .gift-pill-label {
+    background: rgba(20, 14, 28, 0.85);
+    border: 1px solid rgba(255, 209, 102, 0.65);
+    color: #fff3d6;
+    padding: 7px 16px;
+    border-radius: 999px;
+    font-size: 0.9em;
+    font-weight: 700;
+  }
+
+  .moments-panel {
+    display: none;
+    width: 100%;
+    max-width: 375px;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .moments-panel.show { display: flex; animation: sceneFade 0.5s ease; }
+
+  .polaroid-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    width: 100%;
+  }
+
+  .pol-card {
+    position: relative;
+    background: #fffdf9;
+    color: #2b141d;
+    border-radius: 6px;
+    padding: 11px 6px 6px;
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.5);
+  }
+
+  .pol-card::before {
+    content: "📎";
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.92em;
+  }
+
+  .pol-img {
+    width: 100%;
+    height: 78px;
+    border-radius: 4px;
+    background: linear-gradient(135deg, #ff8fa3, #ffd166);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    font-size: 1.7em;
+  }
+
+  .pol-img img { width: 100%; height: 100%; object-fit: cover; }
+  .pol-title { font-size: 0.78em; font-weight: 800; margin-top: 4px; color: #591627; }
+
+  .moments-sub-note {
+    font-size: 0.78em;
+    color: #fff1e6;
+    background: rgba(15, 12, 24, 0.68);
+    padding: 5px 10px;
+    border-radius: 10px;
+  }
+
+  /* 8. Final Wish & Reply Modal */
+  .final-wish-sub { font-size: 1em; color: #fff3d6; max-width: 340px; line-height: 1.5; }
+
+  .final-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    max-width: 270px;
+    margin-top: 4px;
+  }
+
+  .btn-dark-outline {
+    padding: 10px 22px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: rgba(15, 20, 35, 0.82);
+    color: #fff;
+    font-size: 0.95em;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .reply-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.72);
+    z-index: 30;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+  }
+
+  .reply-modal.open { display: flex; }
+
+  .reply-card {
+    width: 100%;
+    max-width: 330px;
+    background: #fff9f2;
+    color: #2b141d;
+    border-radius: 14px;
+    padding: 18px 16px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.7);
+  }
+
+  .reply-card h4 { font-size: 1.1em; margin-bottom: 10px; color: #7a1528; }
+
+  .reply-card input, .reply-card textarea {
+    width: 100%;
+    border: 1px solid #d4b5a0;
+    border-radius: 8px;
+    padding: 9px 10px;
+    font-size: 0.9em;
+    color: #2b141d;
+    background: #fff;
+    margin-bottom: 10px;
+    outline: none;
+  }
+
+  .reply-card textarea { height: 76px; resize: none; }
+  .reply-btns { display: flex; gap: 8px; }
+
+  .btn-cancel {
+    flex: 1; padding: 9px; border: 1px solid #ccc; border-radius: 8px;
+    background: #f1f5f9; color: #334155; font-weight: 700; cursor: pointer;
+  }
+
+  .btn-wa {
+    flex: 1.4; padding: 9px; border: none; border-radius: 8px;
+    background: #16a34a; color: #fff; font-weight: 700; cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<div class="full-stage">
+  <button id="soundToggleBtn" class="sound-toggle" onclick="toggleSound()">🔊 Sound</button>
+
+  <!-- 1. Lock Screen -->
+  <div id="sceneLock" class="scene active">
+    <div class="lock-card">
+      <div class="lock-icon">🔒</div>
+      <div class="lock-title">কার্ডটি খুলতে Password দিন</div>
+      <div class="lock-sub">বিশেষ সারপ্রাইজ কার্ডটি দেখতে সঠিক Password লিখুন</div>
+      <input id="passField" class="pass-input" type="text" placeholder="Happy new year🥰">
+      <span class="emoji-btn" onclick="insertEmoji()">Tap to add 🥰</span>
+      <button class="btn-red-solid" onclick="unlockCard()">খুলুন</button>
+      <div id="lockErr" class="err-text"></div>
+    </div>
+  </div>
+
+  <!-- 2. Countdown Clock Screen -->
+  <div id="sceneClock" class="scene">
+    <div class="clock-face">
+      <div id="handHour" class="c-hand c-hour"></div>
+      <div id="handMin" class="c-hand c-min"></div>
+      <div id="handSec" class="c-hand c-sec"></div>
+      <div class="c-dot"></div>
+    </div>
+
+    <div>
+      <div class="cd-caption-main">আর একটু পরেই...</div>
+      <div class="cd-caption-sub">নতুন বছর আসছে বাকি</div>
+    </div>
+
+    <div class="cd-boxes">
+      <div class="cd-unit"><span id="uDays" class="cd-val">20</span><span class="cd-lbl">দিন</span></div>
+      <div class="cd-unit"><span id="uHours" class="cd-val">05</span><span class="cd-lbl">ঘণ্টা</span></div>
+      <div class="cd-unit"><span id="uMins" class="cd-val">41</span><span class="cd-lbl">মিনিট</span></div>
+      <div class="cd-unit"><span id="uSecs" class="cd-val">35</span><span class="cd-lbl">সেকেন্ড</span></div>
+    </div>
+
+    <button class="pill-cta mid-btn-gap" onclick="enterNightScene('sceneHero', true)">খুলে দেখি</button>
+  </div>
+
+  <!-- 3. Balcony + Lanterns + Fireworks + Hero Frame -->
+  <div id="sceneHero" class="scene">
+    <canvas id="canvasHero" class="bg-canvas"></canvas>
+    <div class="open-layer">
+      <div class="arch-photo" id="heroArchPhoto"></div>
+      <div>
+        <div class="gold-hny">HAPPY NEW YEAR</div>
+        <div class="gold-2027">2027</div>
+        <div class="target-name">Kuheli</div>
+      </div>
+      <button class="pill-cta mid-btn-gap" onclick="goScene('sceneLetter')">খামটি খুলুন</button>
+    </div>
+  </div>
+
+  <!-- 4. Open Space Gift Letter -->
+  <div id="sceneLetter" class="scene">
+    <div class="letter-open-wrap">
+      <div id="envelopeBox" class="envelope-shell">
+        <div class="env-top-flap"></div>
+
+        <div id="paperSheet" class="letter-card-sheet">
+          <div class="letter-lines">
+            <div class="l-line" id="ll1">আরেকটি বছর শেষ হয়ে গেল, আর এই পুরো বছরটি জুড়ে তোমাকে পাশে পাওয়াটাই ছিল আমার সবচেয়ে বড় পাওয়া।</div>
+            <div class="l-line" id="ll2">কত হাসি, কত গল্প, কত ছোট ছোট সুন্দর মুহূর্ত, সবকিছুর মাঝে তুমি ছিলে।</div>
+            <div class="l-line" id="ll3">নতুন বছরে তোমার সব স্বপ্ন পূরণ হোক, তোমার মুখের হাসিটা কখনো না থামুক।</div>
+            <div class="l-line" id="ll4">আর আমি যেন প্রতিটা দিন তোমার পাশে থাকতে পারি। শুভ নববর্ষ, আমার প্রিয় মানুষ!</div>
+            <div class="l-line l-sign" id="ll5">— Suraj ❤️</div>
+          </div>
+        </div>
+
+        <div id="ribbonCover" class="ribbon-gate" onclick="openLetterSequence()">
+          <div class="rib-v"></div>
+          <div class="rib-h-top"></div>
+          <div class="rib-h-bot"></div>
+          <div class="rib-medallion">❤️</div>
+          <div class="rib-caption">খামের লাল ফিতায় ছুঁয়ে খুলুন</div>
+        </div>
+      </div>
+    </div>
+
+    <button class="pill-cta mid-btn-gap" onclick="enterNightScene('sceneProposal', false)">পরের</button>
+  </div>
+
+  <!-- 5. Open Sky Proposal & Targeted Balloon Pop -->
+  <div id="sceneProposal" class="scene">
+    <canvas id="canvasProposal" class="bg-canvas"></canvas>
+    <div class="open-layer">
+      <div class="prop-banner">
+        <div class="gold-hny" style="font-size:1.25em;">HAPPY NEW YEAR</div>
+        <div class="target-name" style="font-size:1.1em; color:#ffd166;">Kuheli</div>
+        <div class="prop-sub">I want to love you like this forever</div>
+      </div>
+
+      <div class="target-zone-marker">✨ আকাশের মাঝে বেলুনটি গিয়ে ফাটবে ✨</div>
+
+      <div id="heroHeartBalloon" class="rising-balloon-btn" onclick="triggerProposalSequence()">🎈</div>
+
+      <div id="propStoryText" class="prop-story-box">
+        বেলুনটি ছুঁয়ে পাঠাও—উপরে গিয়ে ঠিক জায়গায় ফাটবে ❤️
+      </div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap; justify-content:center; margin-bottom:14px;">
+        <button id="sendBalloonBtn" class="pill-cta" onclick="triggerProposalSequence()">বেলুনটি পাঠাও</button>
+        <button class="pill-cta" style="background:linear-gradient(135deg,#f59e0b,#d97706);" onclick="goScene('scenePromises')">পরের</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. 2027 Hanging Promises -->
+  <div id="scenePromises" class="scene">
+    <div class="promises-heading">২০২৭ এ আমার প্রতিজ্ঞা</div>
+    <div class="hanging-board">
+      <div class="rope-row">
+        <div class="note-tag">তোমার হাসির কারণ হব, প্রতিদিন।</div>
+        <div class="note-tag">যত ব্যস্তই থাকি, তোমার জন্য সময় বের করব।</div>
+      </div>
+      <div class="rope-row">
+        <div class="note-tag">তোমার প্রতিটি স্বপ্নে পাশে থাকব।</div>
+        <div class="note-tag">নতুন বছরে তোমাকে আরও একটু বেশি ভালোবাসব।</div>
+      </div>
+    </div>
+    <button class="pill-cta mid-btn-gap" onclick="enterNightScene('sceneGift', false)">পরের</button>
+  </div>
+
+  <!-- 7. Gift Box -> Balloons -> 4 Moments -->
+  <div id="sceneGift" class="scene">
+    <canvas id="canvasGift" class="bg-canvas"></canvas>
+    <div class="open-layer">
+      <div id="giftTrigger" class="gift-trigger" onclick="openGiftAndMoments()">
+        <div class="gift-emoji-box">🎁</div>
+        <div class="gift-pill-label">🎁 উপহারটি ছুঁয়ে খুলুন</div>
+      </div>
+
+      <div id="momentsPanel" class="moments-panel">
+        <div class="gold-hny" style="font-size:1.2em;">আমাদের সুন্দর মুহূর্তগুলো</div>
+        <div class="polaroid-grid">
+          <div class="pol-card"><div class="pol-img" id="polImg1">💑</div><div class="pol-title">প্রথম দেখা</div></div>
+          <div class="pol-card"><div class="pol-img" id="polImg2">🚶‍♂️🚶‍♀️</div><div class="pol-title">একসাথে হাঁটা</div></div>
+          <div class="pol-card"><div class="pol-img" id="polImg3">💖</div><div class="pol-title">প্রিয় মুহূর্ত</div></div>
+          <div class="pol-card"><div class="pol-img" id="polImg4">💍</div><div class="pol-title">সাজানো ভবিষ্যৎ</div></div>
+        </div>
+        <div class="moments-sub-note">প্রতিটি ছবি একটি গল্প—নতুন বছরে আরও অনেক সুন্দর মুহূর্ত জমুক ✨</div>
+        <button class="pill-cta mid-btn-gap" onclick="enterNightScene('sceneFinal', true)">শেষ উইশ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. Final Greeting Screen -->
+  <div id="sceneFinal" class="scene">
+    <canvas id="canvasFinal" class="bg-canvas"></canvas>
+    <div class="open-layer">
+      <div>
+        <div class="gold-hny">Happy New Year</div>
+        <div class="gold-2027">2027</div>
+      </div>
+      <div class="final-wish-sub">
+        <strong>Kuheli</strong>, নতুন বছরটা হোক তোমার সবচেয়ে সুন্দর বছর! — <strong>Suraj</strong>
+      </div>
+      <div class="final-actions">
+        <button class="btn-red-solid" style="border-radius:999px;" onclick="openReplyModal()">✉️ উত্তর লিখে পাঠান</button>
+        <button class="btn-dark-outline" onclick="resetExperience()">↻ আবার দেখুন</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reply Modal -->
+  <div id="replyModal" class="reply-modal">
+    <div class="reply-card">
+      <h4>তোমার উত্তর</h4>
+      <input id="replyName" type="text" placeholder="তোমার নাম" value="Kuheli">
+      <textarea id="replyMsg" placeholder="মনের কথা লিখো..."></textarea>
+      <div class="reply-btns">
+        <button class="btn-cancel" onclick="closeReplyModal()">বন্ধ</button>
+        <button class="btn-wa" onclick="sendWhatsAppReply()">WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const TARGET_PASS = "Happy new year🥰";
+  const MAIN_URI = "";
+  const MOMENT_URIS = ["", "", "", ""];
+
+  // Web Audio Sound Effects Engine
+  let audioCtx = null;
+  let soundEnabled = true;
+
+  function ensureAudio() {
+    if (!audioCtx) {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (Ctx) audioCtx = new Ctx();
+    }
+    if (audioCtx && audioCtx.state === "suspended") {
+      audioCtx.resume();
+    }
+  }
+
+  function toggleSound() {
+    soundEnabled = !soundEnabled;
+    document.getElementById("soundToggleBtn").textContent = soundEnabled ? "🔊 Sound" : "🔇 Mute";
+    if (soundEnabled) {
+      ensureAudio();
+      playTapSound();
+    }
+  }
+
+  function playTone(freq, endFreq, duration, type, vol) {
+    if (!soundEnabled) return;
+    ensureAudio();
+    if (!audioCtx) return;
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type || "sine";
+    osc.frequency.setValueAtTime(freq, now);
+    if (endFreq) osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), now + duration);
+    gain.gain.setValueAtTime(vol || 0.12, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + duration);
+  }
+
+  function playNoiseBurst(duration, filterFreq, vol) {
+    if (!soundEnabled) return;
+    ensureAudio();
+    if (!audioCtx) return;
+    const now = audioCtx.currentTime;
+    const bufferSize = Math.floor(audioCtx.sampleRate * duration);
+    const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+
+    const noise = audioCtx.createBufferSource();
+    noise.buffer = buffer;
+
+    const filter = audioCtx.createBiquadFilter();
+    filter.type = "bandpass";
+    filter.frequency.setValueAtTime(filterFreq || 900, now);
+
+    const gain = audioCtx.createGain();
+    gain.gain.setValueAtTime(vol || 0.14, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+    noise.connect(filter);
+    filter.connect(gain);
+    gain.connect(audioCtx.destination);
+    noise.start(now);
+    noise.stop(now + duration);
+  }
+
+  function playTapSound() {
+    playTone(540, 720, 0.09, "triangle", 0.1);
+  }
+
+  function playUnlockChime() {
+    playTone(523.25, 659.25, 0.16, "sine", 0.13);
+    setTimeout(() => playTone(659.25, 783.99, 0.18, "sine", 0.13), 120);
+    setTimeout(() => playTone(783.99, 1046.5, 0.28, "sine", 0.14), 240);
+  }
+
+  function playErrorBuzz() {
+    playTone(210, 140, 0.2, "sawtooth", 0.09);
+  }
+
+  function playClockTick() {
+    if (!soundEnabled || !audioCtx || audioCtx.state !== "running") return;
+    playTone(1150, 750, 0.025, "square", 0.022);
+  }
+
+  function playRibbonPaperSound() {
+    playNoiseBurst(0.26, 1300, 0.14);
+    setTimeout(() => playTone(440, 660, 0.22, "sine", 0.09), 180);
+  }
+
+  function playBalloonWhooshAndPop() {
+    playTone(260, 680, 0.65, "sine", 0.11);
+    setTimeout(() => {
+      playNoiseBurst(0.16, 1700, 0.24);
+      playTone(180, 55, 0.14, "triangle", 0.18);
+    }, 780);
+  }
+
+  function playFireworkCrack() {
+    playNoiseBurst(0.28, 700, 0.11);
+  }
+
+  function playGiftChime() {
+    const notes = [587.33, 739.99, 880, 1174.66];
+    notes.forEach((n, idx) => {
+      setTimeout(() => playTone(n, n * 1.03, 0.24, "sine", 0.12), idx * 95);
+    });
+  }
+
+  const heroArch = document.getElementById("heroArchPhoto");
+  if (MAIN_URI) {
+    heroArch.innerHTML = `<img src="${MAIN_URI}" alt="Kuheli & Suraj">`;
+  } else {
+    heroArch.innerHTML = `<div style="font-size:3em;">💑✨</div>`;
+  }
+
+  MOMENT_URIS.forEach((uri, idx) => {
+    const el = document.getElementById(`polImg${idx + 1}`);
+    if (uri && el) el.innerHTML = `<img src="${uri}" alt="Moment ${idx + 1}">`;
+  });
+
+  function insertEmoji() {
+    ensureAudio();
+    playTapSound();
+    const inp = document.getElementById("passField");
+    inp.value += "🥰";
+    inp.focus();
+  }
+
+  function norm(s) {
+    return s.trim().replace(/\s+/g, " ").toLowerCase();
+  }
+
+  function unlockCard() {
+    ensureAudio();
+    const val = document.getElementById("passField").value;
+    const err = document.getElementById("lockErr");
+    if (norm(val) === norm(TARGET_PASS)) {
+      err.textContent = "";
+      playUnlockChime();
+      goScene("sceneClock");
+    } else {
+      err.textContent = "ভুল Password! 'Happy new year🥰' লিখুন।";
+      playErrorBuzz();
+    }
+  }
+
+  function goScene(id) {
+    document.querySelectorAll(".scene").forEach(s => s.classList.remove("active"));
+    const el = document.getElementById(id);
+    if (el) el.classList.add("active");
+  }
+
+  function enterNightScene(id, showFireworks) {
+    ensureAudio();
+    playTapSound();
+    goScene(id);
+    const canvasMap = {
+      sceneHero: "canvasHero",
+      sceneProposal: "canvasProposal",
+      sceneGift: "canvasGift",
+      sceneFinal: "canvasFinal"
+    };
+    if (canvasMap[id]) {
+      renderBalconySky(canvasMap[id], showFireworks);
+    }
+  }
+
+  let totalSecs = 20 * 86400 + 5 * 3600 + 41 * 60 + 35;
+  setInterval(() => {
+    const now = new Date();
+    const sDeg = now.getSeconds() * 6;
+    const mDeg = now.getMinutes() * 6 + now.getSeconds() * 0.1;
+    const hDeg = ((now.getHours() % 12) + now.getMinutes() / 60) * 30;
+    document.getElementById("handSec").style.transform = `rotate(${sDeg}deg)`;
+    document.getElementById("handMin").style.transform = `rotate(${mDeg}deg)`;
+    document.getElementById("handHour").style.transform = `rotate(${hDeg}deg)`;
+
+    if (document.getElementById("sceneClock").classList.contains("active")) {
+      playClockTick();
+    }
+
+    if (totalSecs > 0) totalSecs--;
+    const d = Math.floor(totalSecs / 86400);
+    const h = Math.floor((totalSecs % 86400) / 3600);
+    const m = Math.floor((totalSecs % 3600) / 60);
+    const s = totalSecs % 60;
+    document.getElementById("uDays").textContent = String(d).padStart(2, "0");
+    document.getElementById("uHours").textContent = String(h).padStart(2, "0");
+    document.getElementById("uMins").textContent = String(m).padStart(2, "0");
+    document.getElementById("uSecs").textContent = String(s).padStart(2, "0");
+  }, 1000);
+
+  let letterOpened = false;
+  function openLetterSequence() {
+    if (letterOpened) return;
+    letterOpened = true;
+    playRibbonPaperSound();
+    document.getElementById("ribbonCover").classList.add("opened");
+    setTimeout(() => {
+      document.getElementById("envelopeBox").classList.add("open-flap");
+    }, 340);
+    setTimeout(() => {
+      document.getElementById("paperSheet").classList.add("unfolded");
+    }, 760);
+
+    ["ll1", "ll2", "ll3", "ll4", "ll5"].forEach((lineId, idx) => {
+      setTimeout(() => {
+        const lineEl = document.getElementById(lineId);
+        if (lineEl) lineEl.classList.add("show");
+      }, 1400 + idx * 520);
+    });
+  }
+
+  let propPopped = false;
+  let popSparks = [];
+  function triggerProposalSequence() {
+    ensureAudio();
+    const hb = document.getElementById("heroHeartBalloon");
+    const txt = document.getElementById("propStoryText");
+    const c = document.getElementById("canvasProposal");
+
+    if (!propPopped) {
+      propPopped = true;
+      playBalloonWhooshAndPop();
+      hb.classList.add("pop-at-spot");
+      txt.innerHTML = "🎈✨ বেলুনটি উপরে গিয়ে ফাটছে... হাঁটু গেড়ে আংটি হাতে বলছি: <strong>Will you be mine forever?</strong> 💍";
+
+      setTimeout(() => {
+        if (!c) return;
+        const popX = c.width * 0.5;
+        const popY = c.height * 0.34;
+        const colors = ["#ff4d6d", "#ffd166", "#ff9ebb", "#fff3b0", "#ff758f"];
+        for (let i = 0; i < 42; i++) {
+          const ang = (Math.PI * 2 * i) / 42;
+          const spd = 1.6 + Math.random() * 3.8;
+          popSparks.push({
+            x: popX,
+            y: popY,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd - 0.8,
+            size: 3 + Math.random() * 3,
+            alpha: 1,
+            color: colors[i % colors.length]
+          });
+        }
+      }, 780);
+    } else {
+      playTapSound();
+      txt.innerHTML = "🤗 ভালোবাসার আলিঙ্গনে নতুন বছর শুরু—সারা জীবন তোমার পাশেই থাকব, Kuheli ❤️";
+    }
+  }
+
+  function openGiftAndMoments() {
+    ensureAudio();
+    playGiftChime();
+    document.getElementById("giftTrigger").style.display = "none";
+    document.getElementById("momentsPanel").classList.add("show");
+    launchPartyBalloons("canvasGift");
+  }
+
+  let extraBalloons = [];
+  function launchPartyBalloons(canvasId) {
+    const c = document.getElementById(canvasId);
+    if (!c) return;
+    const cols = ["#ff4d6d", "#ffd166", "#4cc9f0", "#c77dff", "#80ed99"];
+    for (let i = 0; i < 16; i++) {
+      extraBalloons.push({
+        x: 35 + Math.random() * (c.width - 70),
+        y: c.height - 80 + Math.random() * 60,
+        r: 13 + Math.random() * 6,
+        vy: 1.6 + Math.random() * 1.8,
+        sway: Math.random() * Math.PI * 2,
+        color: cols[i % cols.length]
+      });
+    }
+  }
+
+  function openReplyModal() { playTapSound(); document.getElementById("replyModal").classList.add("open"); }
+  function closeReplyModal() { playTapSound(); document.getElementById("replyModal").classList.remove("open"); }
+
+  function sendWhatsAppReply() {
+    playUnlockChime();
+    const name = document.getElementById("replyName").value.trim() || "Kuheli";
+    const msg = document.getElementById("replyMsg").value.trim() || "Happy New Year 2027 ❤️";
+    const text = encodeURIComponent(`New Year 2027 Reply from ${name}: ${msg}`);
+    window.open(`https://wa.me/?text=${text}`, "_blank");
+    closeReplyModal();
+  }
+
+  function resetExperience() {
+    playTapSound();
+    letterOpened = false;
+    propPopped = false;
+    extraBalloons = [];
+    popSparks = [];
+    document.getElementById("passField").value = "";
+    document.getElementById("ribbonCover").classList.remove("opened");
+    document.getElementById("envelopeBox").classList.remove("open-flap");
+    document.getElementById("paperSheet").classList.remove("unfolded");
+    ["ll1", "ll2", "ll3", "ll4", "ll5"].forEach(id => {
+      document.getElementById(id).classList.remove("show");
+    });
+    document.getElementById("heroHeartBalloon").classList.remove("pop-at-spot");
+    document.getElementById("propStoryText").innerHTML = "বেলুনটি ছুঁয়ে পাঠাও—উপরে গিয়ে ঠিক জায়গায় ফাটবে ❤️";
+    document.getElementById("giftTrigger").style.display = "flex";
+    document.getElementById("momentsPanel").classList.remove("show");
+    goScene("sceneLock");
+  }
+
+  let skyLoopId = null;
+  function renderBalconySky(canvasId, enableFireworks) {
+    if (skyLoopId) cancelAnimationFrame(skyLoopId);
+    const canvas = document.getElementById(canvasId);
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    const rect = canvas.parentElement.getBoundingClientRect();
+    canvas.width = Math.floor(rect.width) || 360;
+    canvas.height = Math.floor(rect.height) || 640;
+
+    const w = canvas.width;
+    const h = canvas.height;
+    const cityBaseY = h * 0.74;
+
+    const buildings = [];
+    let bx = 0;
+    while (bx < w) {
+      const bw = 30 + Math.floor(Math.random() * 38);
+      const bh = 55 + Math.floor(Math.random() * 85);
+      buildings.push({ x: bx, y: cityBaseY - bh, w: bw, h: bh });
+      bx += bw + 4;
+    }
+
+    const lanterns = Array.from({ length: 26 }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      size: 9 + Math.random() * 9,
+      speed: 0.7 + Math.random() * 1.1,
+      phase: Math.random() * Math.PI * 2
+    }));
+
+    const bursts = [];
+    function createFirework() {
+      playFireworkCrack();
+      const fx = 55 + Math.random() * (w - 110);
+      const fy = 65 + Math.random() * (h * 0.34);
+      const palette = ["#ffd166", "#ff758f", "#ffb703", "#ffccd5", "#90e0ef"];
+      const col = palette[Math.floor(Math.random() * palette.length)];
+      for (let i = 0; i < 28; i++) {
+        const a = (Math.PI * 2 * i) / 28;
+        const sp = 1.1 + Math.random() * 2.5;
+        bursts.push({
+          x: fx, y: fy,
+          vx: Math.cos(a) * sp,
+          vy: Math.sin(a) * sp,
+          life: 1,
+          color: col
+        });
+      }
+    }
+
+    if (enableFireworks) createFirework();
+    let tick = 0;
+
+    function tickFrame() {
+      tick++;
+      const skyGrad = ctx.createLinearGradient(0, 0, 0, cityBaseY);
+      skyGrad.addColorStop(0, "#070918");
+      skyGrad.addColorStop(0.55, "#161229");
+      skyGrad.addColorStop(1, "#2d1623");
+      ctx.fillStyle = skyGrad;
+      ctx.fillRect(0, 0, w, h);
+
+      buildings.forEach((b, idx) => {
+        ctx.fillStyle = "#0e0c18";
+        ctx.fillRect(b.x, b.y, b.w, b.h + 40);
+        ctx.fillStyle = idx % 2 === 0 ? "rgba(255, 195, 90, 0.45)" : "rgba(255, 150, 70, 0.3)";
+        for (let wy = b.y + 8; wy < cityBaseY - 12; wy += 12) {
+          for (let wx = b.x + 6; wx < b.x + b.w - 8; wx += 9) {
+            if ((wx + wy + idx) % 3 !== 0) {
+              ctx.fillRect(wx, wy, 4, 5);
+            }
+          }
+        }
+      });
+
+      lanterns.forEach(l => {
+        l.y -= l.speed;
+        l.x += Math.sin(tick * 0.025 + l.phase) * 0.45;
+        if (l.y < -35) {
+          l.y = cityBaseY - 10;
+          l.x = 20 + Math.random() * (w - 40);
+        }
+
+        const glow = ctx.createRadialGradient(l.x, l.y, 1, l.x, l.y, l.size * 2.4);
+        glow.addColorStop(0, "rgba(255, 225, 135, 0.95)");
+        glow.addColorStop(0.45, "rgba(255, 130, 45, 0.55)");
+        glow.addColorStop(1, "rgba(255, 80, 20, 0)");
+        ctx.fillStyle = glow;
+        ctx.beginPath();
+        ctx.arc(l.x, l.y, l.size * 2.4, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#ff9e2c";
+        ctx.beginPath();
+        ctx.roundRect(l.x - l.size * 0.55, l.y - l.size * 0.7, l.size * 1.1, l.size * 1.35, 3);
+        ctx.fill();
+      });
+
+      if (enableFireworks && tick % 72 === 0) {
+        createFirework();
+      }
+      for (let i = bursts.length - 1; i >= 0; i--) {
+        const p = bursts[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.032;
+        p.life -= 0.017;
+        if (p.life <= 0) {
+          bursts.splice(i, 1);
+          continue;
+        }
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2.4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      for (let i = popSparks.length - 1; i >= 0; i--) {
+        const sp = popSparks[i];
+        sp.x += sp.vx;
+        sp.y += sp.vy;
+        sp.vy += 0.06;
+        sp.alpha -= 0.018;
+        if (sp.alpha <= 0) {
+          popSparks.splice(i, 1);
+          continue;
+        }
+        ctx.globalAlpha = Math.max(0, sp.alpha);
+        ctx.fillStyle = sp.color;
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, sp.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      for (let i = extraBalloons.length - 1; i >= 0; i--) {
+        const b = extraBalloons[i];
+        b.y -= b.vy;
+        b.x += Math.sin(tick * 0.04 + b.sway) * 0.8;
+        ctx.fillStyle = b.color;
+        ctx.beginPath();
+        ctx.ellipse(b.x, b.y, b.r * 0.85, b.r, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(255,255,255,0.5)";
+        ctx.beginPath();
+        ctx.moveTo(b.x, b.y + b.r);
+        ctx.lineTo(b.x, b.y + b.r + 16);
+        ctx.stroke();
+        if (b.y < -40) extraBalloons.splice(i, 1);
+      }
+
+      ctx.fillStyle = "#140c16";
+      ctx.fillRect(0, h - 62, w, 62);
+      ctx.strokeStyle = "rgba(255, 200, 120, 0.25)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, h - 62);
+      ctx.lineTo(w, h - 62);
+      ctx.stroke();
+
+      skyLoopId = requestAnimationFrame(tickFrame);
+    }
+
+    tickFrame();
+  }
+</script>
+</body>
+</html>
